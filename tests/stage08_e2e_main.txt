@@ -1,0 +1,458 @@
+Dataset dimuat: 30 record (default data/dataset_synthetic.csv)
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: ID    Nama            Periode       Area    Hasil/ha  Kualitas  Freq      EffAir    EffPupuk       EffTK  Status          
+------------------------------------------------------------------------------------------------------------------------
+L001  Lahan Alfa      2026-P1       2.15     6715.41     46.93     1       19.28       24.10       69.70  VALID           
+L002  Lahan Bravo     2026-P1       1.11     5366.45     45.82     3       10.36       17.07       53.68  VALID           
+L003  Lahan Charlie   2026-P1       2.26     4986.56     68.11     4        6.66       37.12       35.71  VALID           
+L004  Lahan Delta     2026-P1       1.24     4617.71     60.44     3       13.60       22.72       18.32  VALID           
+L005  Lahan Echo      2026-P1       2.43     7357.93     72.68     3       16.71       51.63       69.74  VALID           
+L006  Lahan Foxtrot   2026-P1       2.19     7331.45     59.80     4       10.38       24.75       79.20  VALID           
+L007  Lahan Golf      2026-P1       1.27     5283.67     63.21     4        7.56       22.16       37.29  VALID           
+L008  Lahan Hotel     2026-P1       1.33     7443.23     58.74     3       16.02       27.33       30.43  VALID           
+L009  Lahan India     2026-P1       1.17     7276.36     50.70     4       14.61       46.55       29.74  VALID           
+L010  Lahan Juliet    2026-P1       1.18     4575.33     40.00     1        7.29       37.43       37.12  VALID           
+L011  Lahan Kilo      2026-P1       1.25     5058.21     68.65     4       13.09       21.44       42.57  VALID           
+L012  Lahan Lima      2026-P1       1.43     6428.47     55.75     4       17.13       23.49       47.96  VALID           
+L013  Lahan Mike      2026-P1       0.96     5367.02     75.94     2       12.33       16.17       42.92  VALID           
+L014  Lahan November  2026-P1       1.21     7541.83     48.54     1       15.83       23.27       46.95  VALID           
+L015  Lahan Oscar     2026-P1       1.94     5214.51     65.72     1       12.66       18.35       43.60  VALID           
+L016  Lahan Papa      2026-P1       1.90     6865.57     63.96     4       10.73       26.22       40.26  VALID           
+L017  Lahan Quebec    2026-P1       1.94     4294.67     66.98     2        6.35       13.18       18.22  VALID           
+L018  Lahan Romeo     2026-P1       2.44     7833.80     74.41     2       16.70       41.65       33.47  VALID           
+L019  Lahan Sierra    2026-P1       1.41     4050.45     50.42     3        5.94       21.72       16.65  VALID           
+L020  Lahan Tango     2026-P1       2.16     7121.91     70.52     4       24.04       35.20       57.56  VALID           
+L021  Lahan Uniform   2026-P1       1.23     4052.91     40.00     2        5.38       16.48       45.09  VALID           
+L022  Lahan Victor    2026-P1       2.46     4754.79     51.39     2        6.23       36.98       29.18  VALID           
+L023  Lahan Whiskey   2026-P1       1.21     3705.49     40.98     3        4.94       13.25       27.99  VALID           
+L024  Lahan Xray      2026-P1       0.88     7023.01     43.20     1        9.01       38.02       35.96  VALID           
+L025  Lahan Yankee    2026-P1       0.83     5998.86     74.50     2       17.55       59.39       24.40  VALID           
+L026  Lahan Zulu      2026-P1       1.73     5674.24     77.67     2       13.62       32.57       32.26  VALID           
+L027  Lahan Arjuna    2026-P1       1.38     5389.28     45.31     3        6.42       19.33       44.95  VALID           
+L028  Lahan Bima      2026-P1       1.43     5203.99     70.43     2        7.15       33.32       28.47  VALID           
+L029  Lahan Cakra     2026-P1       0.89     7870.83     83.46     4        9.55       33.51       65.60  VALID           
+L030  Lahan Darma     2026-P1       2.14     7870.83     83.46     4       10.15       25.36       35.59  VALID           
+Total: 30 | VALID: 30 | DATA_INCOMPLETE: 0 | INVALID: 0
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Skor dihitung untuk record VALID. (DATA_INCOMPLETE/INVALID tidak dihitung)
+Total: 30 | VALID: 30 | DATA_INCOMPLETE: 0 | INVALID: 0
+ID    Status                  M1        M2         S
+----------------------------------------------------
+L001  VALID                40.91     59.99     50.45
+L002  VALID                37.29     30.64     33.96
+L003  VALID                54.78     30.43     42.60
+L004  VALID                38.39     23.90     31.14
+L005  VALID                79.74     76.15     77.94
+L006  VALID                77.19     48.73     62.96
+L007  VALID                54.97     21.50     38.23
+L008  VALID                71.14     37.63     54.38
+L009  VALID                70.25     49.27     59.76
+L010  VALID                10.44     32.49     21.47
+L011  VALID                56.01     33.62     44.82
+L012  VALID                63.56     45.16     54.36
+L013  VALID                51.42     28.41     39.91
+L014  VALID                51.95     42.13     47.04
+L015  VALID                35.87     30.99     33.43
+L016  VALID                74.47     31.81     53.14
+L017  VALID                32.36      3.34     17.85
+L018  VALID                79.98     51.18     65.58
+L019  VALID                24.67      8.30     16.48
+L020  VALID                82.08     71.30     76.69
+L021  VALID                10.84     16.95     13.89
+L022  VALID                27.12     26.40     26.76
+L023  VALID                14.01      5.49      9.75
+L024  VALID                42.03     35.53     38.78
+L025  VALID                58.01     61.82     59.92
+L026  VALID                56.30     38.08     47.19
+L027  VALID                37.21     20.94     29.08
+L028  VALID                45.66     24.97     35.32
+L029  VALID               100.00     47.32     73.66
+L030  VALID               100.00     27.86     63.93
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: === Ranking (hanya VALID) ===
+Formula: S = 0.50*M1 + 0.50*M2 | Tie-break: S desc, M1 desc, ID asc
+Rank ID    Nama                    M1        M2         S
+---------------------------------------------------------
+1    L005  Lahan Echo           79.74     76.15     77.94
+2    L020  Lahan Tango          82.08     71.30     76.69
+3    L029  Lahan Cakra         100.00     47.32     73.66
+4    L018  Lahan Romeo          79.98     51.18     65.58
+5    L030  Lahan Darma         100.00     27.86     63.93
+6    L006  Lahan Foxtrot        77.19     48.73     62.96
+7    L025  Lahan Yankee         58.01     61.82     59.92
+8    L009  Lahan India          70.25     49.27     59.76
+9    L008  Lahan Hotel          71.14     37.63     54.38
+10   L012  Lahan Lima           63.56     45.16     54.36
+11   L016  Lahan Papa           74.47     31.81     53.14
+12   L001  Lahan Alfa           40.91     59.99     50.45
+13   L026  Lahan Zulu           56.30     38.08     47.19
+14   L014  Lahan November       51.95     42.13     47.04
+15   L011  Lahan Kilo           56.01     33.62     44.82
+16   L003  Lahan Charlie        54.78     30.43     42.60
+17   L013  Lahan Mike           51.42     28.41     39.91
+18   L024  Lahan Xray           42.03     35.53     38.78
+19   L007  Lahan Golf           54.97     21.50     38.23
+20   L028  Lahan Bima           45.66     24.97     35.32
+21   L002  Lahan Bravo          37.29     30.64     33.96
+22   L015  Lahan Oscar          35.87     30.99     33.43
+23   L004  Lahan Delta          38.39     23.90     31.14
+24   L027  Lahan Arjuna         37.21     20.94     29.08
+25   L022  Lahan Victor         27.12     26.40     26.76
+26   L010  Lahan Juliet         10.44     32.49     21.47
+27   L017  Lahan Quebec         32.36      3.34     17.85
+28   L019  Lahan Sierra         24.67      8.30     16.48
+29   L021  Lahan Uniform        10.84     16.95     13.89
+30   L023  Lahan Whiskey        14.01      5.49      9.75
+-- Record non-ranking (DATA_INCOMPLETE/INVALID) --
+(tidak ada)
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Cari berdasarkan (1=ID, 2=Nama): Masukkan ID: ID: L001
+Nama: Lahan Alfa
+Periode: 2026-P1
+Area (ha): 2.15
+Hasil panen (kg/ha/periode): 6715.41
+Kualitas (0-100): 46.93
+Frekuensi panen (kali/periode): 1
+Total hasil (kg): 14438.13
+Volume air (m3): 783.82
+Pupuk (kg): 575.02
+Jam orang: 197.91
+Efisiensi air (kg/m3): 19.28
+Efisiensi pupuk (kg/kg): 24.10
+Efisiensi tenaga kerja (kg/jam-orang): 69.70
+Status: VALID
+Skor M1: 40.91 | Skor M2: 59.99 | Skor Akhir S: 50.45
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Cari berdasarkan (1=ID, 2=Nama): Masukkan ID: NOT FOUND.
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Cari berdasarkan (1=ID, 2=Nama): Masukkan nama: NOT FOUND.
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: ID (mis. L031): Nama lahan: Periode (mis. 2026-P1): Luas area (ha) > 0: Hasil panen (kg/ha/periode) > 0: Kualitas (0-100): Frekuensi panen (kali/periode, integer >=0): Volume air (m3) > 0: Pupuk (kg) > 0: Jam orang (jam-orang) > 0: Record ditambahkan. Status: INVALID (kualitas di luar rentang 0-100)
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Skor dihitung untuk record VALID. (DATA_INCOMPLETE/INVALID tidak dihitung)
+Total: 31 | VALID: 30 | DATA_INCOMPLETE: 0 | INVALID: 1
+ID    Status                  M1        M2         S
+----------------------------------------------------
+L001  VALID                40.91     59.99     50.45
+L002  VALID                37.29     30.64     33.96
+L003  VALID                54.78     30.43     42.60
+L004  VALID                38.39     23.90     31.14
+L005  VALID                79.74     76.15     77.94
+L006  VALID                77.19     48.73     62.96
+L007  VALID                54.97     21.50     38.23
+L008  VALID                71.14     37.63     54.38
+L009  VALID                70.25     49.27     59.76
+L010  VALID                10.44     32.49     21.47
+L011  VALID                56.01     33.62     44.82
+L012  VALID                63.56     45.16     54.36
+L013  VALID                51.42     28.41     39.91
+L014  VALID                51.95     42.13     47.04
+L015  VALID                35.87     30.99     33.43
+L016  VALID                74.47     31.81     53.14
+L017  VALID                32.36      3.34     17.85
+L018  VALID                79.98     51.18     65.58
+L019  VALID                24.67      8.30     16.48
+L020  VALID                82.08     71.30     76.69
+L021  VALID                10.84     16.95     13.89
+L022  VALID                27.12     26.40     26.76
+L023  VALID                14.01      5.49      9.75
+L024  VALID                42.03     35.53     38.78
+L025  VALID                58.01     61.82     59.92
+L026  VALID                56.30     38.08     47.19
+L027  VALID                37.21     20.94     29.08
+L028  VALID                45.66     24.97     35.32
+L029  VALID               100.00     47.32     73.66
+L030  VALID               100.00     27.86     63.93
+L031  INVALID                  -         -         -  alasan: kualitas di luar rentang 0-100
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: === Ranking (hanya VALID) ===
+Formula: S = 0.50*M1 + 0.50*M2 | Tie-break: S desc, M1 desc, ID asc
+Rank ID    Nama                    M1        M2         S
+---------------------------------------------------------
+1    L005  Lahan Echo           79.74     76.15     77.94
+2    L020  Lahan Tango          82.08     71.30     76.69
+3    L029  Lahan Cakra         100.00     47.32     73.66
+4    L018  Lahan Romeo          79.98     51.18     65.58
+5    L030  Lahan Darma         100.00     27.86     63.93
+6    L006  Lahan Foxtrot        77.19     48.73     62.96
+7    L025  Lahan Yankee         58.01     61.82     59.92
+8    L009  Lahan India          70.25     49.27     59.76
+9    L008  Lahan Hotel          71.14     37.63     54.38
+10   L012  Lahan Lima           63.56     45.16     54.36
+11   L016  Lahan Papa           74.47     31.81     53.14
+12   L001  Lahan Alfa           40.91     59.99     50.45
+13   L026  Lahan Zulu           56.30     38.08     47.19
+14   L014  Lahan November       51.95     42.13     47.04
+15   L011  Lahan Kilo           56.01     33.62     44.82
+16   L003  Lahan Charlie        54.78     30.43     42.60
+17   L013  Lahan Mike           51.42     28.41     39.91
+18   L024  Lahan Xray           42.03     35.53     38.78
+19   L007  Lahan Golf           54.97     21.50     38.23
+20   L028  Lahan Bima           45.66     24.97     35.32
+21   L002  Lahan Bravo          37.29     30.64     33.96
+22   L015  Lahan Oscar          35.87     30.99     33.43
+23   L004  Lahan Delta          38.39     23.90     31.14
+24   L027  Lahan Arjuna         37.21     20.94     29.08
+25   L022  Lahan Victor         27.12     26.40     26.76
+26   L010  Lahan Juliet         10.44     32.49     21.47
+27   L017  Lahan Quebec         32.36      3.34     17.85
+28   L019  Lahan Sierra         24.67      8.30     16.48
+29   L021  Lahan Uniform        10.84     16.95     13.89
+30   L023  Lahan Whiskey        14.01      5.49      9.75
+-- Record non-ranking (DATA_INCOMPLETE/INVALID) --
+L031 | Lahan Uji Invalid | INVALID | alasan: kualitas di luar rentang 0-100
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: ID yang akan dihapus: Record L031 dihapus.
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Ukuran undo stack: 2
+1. DELETE L031
+2. ADD L031
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Undo DELETE: record L031 dipulihkan.
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Ukuran undo stack: 1
+1. ADD L031
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Path simpan CSV (enter untuk output/data_saved.csv): Data disimpan ke output/test_saved.csv (total 31 record).
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Input menu tidak valid (bukan angka).
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Pilihan di luar menu.
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Input kosong. Silakan pilih menu.
+
+=== K05 - Pengelolaan Produktivitas Pertanian ===
+1. Muat CSV dataset
+2. Tampilkan semua data
+3. Tambah record
+4. Ubah record
+5. Hapus record
+6. Hitung skor (M1/M2/S)
+7. Ranking (VALID saja)
+8. Cari (ID/Nama)
+9. Riwayat aksi (undo stack)
+10. Undo aksi terakhir
+11. Simpan data ke CSV
+0. Keluar
+Pilih menu: Keluar.

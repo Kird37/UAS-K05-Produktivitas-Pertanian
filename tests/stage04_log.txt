@@ -1,0 +1,73 @@
+==COMPILE==
+COMPILE_EXIT:0
+==SELFTEST==
+[PASS] list kosong: isEmpty true
+[PASS] list kosong: count 0
+[PASS] list kosong: find returns nullptr
+[PASS] list kosong: delete returns false
+[PASS] single: insertBack ok
+[PASS] single: count 1
+[PASS] single: not empty
+[PASS] single: findById found
+[PASS] single: update ok
+[PASS] single: update reflected
+[PASS] single: delete ok
+[PASS] single: empty after delete
+[PASS] multi: insert A
+[PASS] multi: insert B
+[PASS] multi: insert C
+[PASS] multi: insert D
+[PASS] multi: count 4
+[PASS] multi: duplicate ID rejected
+[PASS] multi: count still 4 after duplicate
+[PASS] multi: find not found
+[PASS] multi: update not found
+[PASS] multi: delete not found
+[PASS] multi: delete head
+[PASS] multi: head gone
+[PASS] multi: count 3 after head delete
+[PASS] multi: delete middle
+[PASS] multi: middle gone
+[PASS] multi: count 2 after middle delete
+[PASS] multi: delete tail
+[PASS] multi: tail gone
+[PASS] multi: count 1 after tail delete
+[PASS] multi: remaining node correct
+[PASS] delall: delete head X1
+[PASS] delall: delete now-head X2
+[PASS] delall: delete last X3
+[PASS] delall: list empty
+[PASS] clear: count 5 before clear
+[PASS] clear: empty after clear
+[PASS] clear: double clear safe
+[PASS] csv: load ok
+[PASS] csv: totalRows == 30
+[PASS] csv: loadedRows == 30
+[PASS] csv: list count == 30
+[PASS] csv: find L001
+[PASS] csv: find L030
+[PASS] csv: L999 not found
+[PASS] csv missing: load fails
+[PASS] csv missing: has error message
+[PASS] csv bad: load fails
+[PASS] csv bad: errorRow is line 3
+[PASS] csv bad: existing list not corrupted
+[PASS] csv bad: no partial insert
+[PASS] update dup id rejected
+[PASS] update dup: original still exists
+=== SELFTEST SUMMARY ===
+PASSED: 54
+FAILED: 0
+SELFTEST_EXIT:0
+==LOAD==
+LOAD OK: 30 record dimuat (dari 30 baris data)
+Count list: 30
+--- 5 record pertama (preview) ---
+ID,Nama,Status
+L001,Lahan Alfa,VALID
+L002,Lahan Bravo,VALID
+L003,Lahan Charlie,VALID
+L004,Lahan Delta,VALID
+L005,Lahan Echo,VALID
+--- akhir preview ---
+LOAD_EXIT:0

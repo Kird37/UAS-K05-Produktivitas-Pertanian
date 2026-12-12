@@ -1,0 +1,111 @@
+==COMPILE==
+COMPILE_EXIT:0
+==SELFTEST==
+[PASS] list kosong: isEmpty true
+[PASS] list kosong: count 0
+[PASS] list kosong: find returns nullptr
+[PASS] list kosong: delete returns false
+[PASS] single: insertBack ok
+[PASS] single: count 1
+[PASS] single: not empty
+[PASS] single: findById found
+[PASS] single: update ok
+[PASS] single: update reflected
+[PASS] single: delete ok
+[PASS] single: empty after delete
+[PASS] multi: insert A
+[PASS] multi: insert B
+[PASS] multi: insert C
+[PASS] multi: insert D
+[PASS] multi: count 4
+[PASS] multi: duplicate ID rejected
+[PASS] multi: count still 4 after duplicate
+[PASS] multi: find not found
+[PASS] multi: update not found
+[PASS] multi: delete not found
+[PASS] multi: delete head
+[PASS] multi: head gone
+[PASS] multi: count 3 after head delete
+[PASS] multi: delete middle
+[PASS] multi: middle gone
+[PASS] multi: count 2 after middle delete
+[PASS] multi: delete tail
+[PASS] multi: tail gone
+[PASS] multi: count 1 after tail delete
+[PASS] multi: remaining node correct
+[PASS] delall: delete head X1
+[PASS] delall: delete now-head X2
+[PASS] delall: delete last X3
+[PASS] delall: list empty
+[PASS] clear: count 5 before clear
+[PASS] clear: empty after clear
+[PASS] clear: double clear safe
+[PASS] csv: load ok
+[PASS] csv: totalRows == 30
+[PASS] csv: loadedRows == 30
+[PASS] csv: list count == 30
+[PASS] csv: find L001
+[PASS] csv: find L030
+[PASS] csv: L999 not found
+[PASS] csv missing: load fails
+[PASS] csv missing: has error message
+[PASS] csv bad: load fails
+[PASS] csv bad: errorRow is line 3
+[PASS] csv bad: existing list not corrupted
+[PASS] csv bad: no partial insert
+[PASS] update dup id rejected
+[PASS] update dup: original still exists
+[PASS] sort empty: remains empty
+[PASS] sort single: unchanged
+[PASS] sort reverse: descending by skorAkhir
+[PASS] sort reverse: whole record swapped
+[PASS] tie-break: highest skorAkhir first
+[PASS] tie-break: same S then higher M1
+[PASS] tie-break: same S,M1 then ID asc
+[PASS] search id: found
+[PASS] search id: not found
+[PASS] search id: empty list
+[PASS] search nama: found case-insensitive
+[PASS] search nama: not found
+[PASS] ranking: only VALID included
+[PASS] ranking: best is B02
+[PASS] ranking: worst is A01
+[PASS] ranking: descending S
+[PASS] ranking: INVALID not scored
+[PASS] ranking: DATA_INCOMPLETE not scored
+[PASS] max==min: 2 records ranked
+[PASS] max==min: skorAkhir == 50 for all
+[PASS] max==min tie: ID asc
+=== SELFTEST SUMMARY ===
+PASSED: 75
+FAILED: 0
+SELFTEST_EXIT:0
+==SEARCH_ID_FOUND==
+FOUND: L010 | Lahan Juliet | VALID
+==SEARCH_ID_NOTFOUND==
+NOT FOUND: L999
+SEARCH_NOTFOUND_EXIT:2
+==SEARCH_NAMA==
+FOUND: L019 | Lahan Sierra | VALID
+==RANKING_TOP==
+=== CALL STACK (konseptual) ===
+main() -> showRanking() -> buildRanking() -> calculateScores() -> skorBenefit()
+===============================
+Rank ID    Nama                    M1        M2         S
+---------------------------------------------------------
+1    L005  Lahan Echo           79.74     76.15     77.94
+2    L020  Lahan Tango          82.08     71.30     76.69
+3    L029  Lahan Cakra         100.00     47.32     73.66
+4    L018  Lahan Romeo          79.98     51.18     65.58
+5    L030  Lahan Darma         100.00     27.86     63.93
+6    L006  Lahan Foxtrot        77.19     48.73     62.96
+7    L025  Lahan Yankee         58.01     61.82     59.92
+8    L009  Lahan India          70.25     49.27     59.76
+9    L008  Lahan Hotel          71.14     37.63     54.38
+10   L012  Lahan Lima           63.56     45.16     54.36
+==RANKING_TAIL==
+26   L010  Lahan Juliet         10.44     32.49     21.47
+27   L017  Lahan Quebec         32.36      3.34     17.85
+28   L019  Lahan Sierra         24.67      8.30     16.48
+29   L021  Lahan Uniform        10.84     16.95     13.89
+30   L023  Lahan Whiskey        14.01      5.49      9.75

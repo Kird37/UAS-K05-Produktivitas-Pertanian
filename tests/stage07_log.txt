@@ -1,0 +1,124 @@
+==COMPILE==
+COMPILE_EXIT:0
+==SELFTEST==
+[PASS] list kosong: isEmpty true
+[PASS] list kosong: count 0
+[PASS] list kosong: find returns nullptr
+[PASS] list kosong: delete returns false
+[PASS] single: insertBack ok
+[PASS] single: count 1
+[PASS] single: not empty
+[PASS] single: findById found
+[PASS] single: update ok
+[PASS] single: update reflected
+[PASS] single: delete ok
+[PASS] single: empty after delete
+[PASS] multi: insert A
+[PASS] multi: insert B
+[PASS] multi: insert C
+[PASS] multi: insert D
+[PASS] multi: count 4
+[PASS] multi: duplicate ID rejected
+[PASS] multi: count still 4 after duplicate
+[PASS] multi: find not found
+[PASS] multi: update not found
+[PASS] multi: delete not found
+[PASS] multi: delete head
+[PASS] multi: head gone
+[PASS] multi: count 3 after head delete
+[PASS] multi: delete middle
+[PASS] multi: middle gone
+[PASS] multi: count 2 after middle delete
+[PASS] multi: delete tail
+[PASS] multi: tail gone
+[PASS] multi: count 1 after tail delete
+[PASS] multi: remaining node correct
+[PASS] delall: delete head X1
+[PASS] delall: delete now-head X2
+[PASS] delall: delete last X3
+[PASS] delall: list empty
+[PASS] clear: count 5 before clear
+[PASS] clear: empty after clear
+[PASS] clear: double clear safe
+[PASS] csv: load ok
+[PASS] csv: totalRows == 30
+[PASS] csv: loadedRows == 30
+[PASS] csv: list count == 30
+[PASS] csv: find L001
+[PASS] csv: find L030
+[PASS] csv: L999 not found
+[PASS] csv missing: load fails
+[PASS] csv missing: has error message
+[PASS] csv bad: load fails
+[PASS] csv bad: errorRow is line 3
+[PASS] csv bad: existing list not corrupted
+[PASS] csv bad: no partial insert
+[PASS] update dup id rejected
+[PASS] update dup: original still exists
+[PASS] sort empty: remains empty
+[PASS] sort single: unchanged
+[PASS] sort reverse: descending by skorAkhir
+[PASS] sort reverse: whole record swapped
+[PASS] tie-break: highest skorAkhir first
+[PASS] tie-break: same S then higher M1
+[PASS] tie-break: same S,M1 then ID asc
+[PASS] search id: found
+[PASS] search id: not found
+[PASS] search id: empty list
+[PASS] search nama: found case-insensitive
+[PASS] search nama: not found
+[PASS] ranking: only VALID included
+[PASS] ranking: best is B02
+[PASS] ranking: worst is A01
+[PASS] ranking: descending S
+[PASS] ranking: INVALID not scored
+[PASS] ranking: DATA_INCOMPLETE not scored
+[PASS] max==min: 2 records ranked
+[PASS] max==min: skorAkhir == 50 for all
+[PASS] max==min tie: ID asc
+[PASS] M1 hasil: min -> 0
+[PASS] M1 hasil: max -> 100
+[PASS] M1 hasil: tengah -> 50
+[PASS] M1 kualitas: min -> 0
+[PASS] M1 kualitas: max -> 100
+[PASS] M1 kualitas: tengah -> 50
+[PASS] M1 frekuensi: min -> 0
+[PASS] M1 frekuensi: max -> 100
+[PASS] M1 frekuensi: tengah -> 33.33..
+[PASS] M1 benefit: max==min -> 50
+[PASS] M1 cost: max==min -> 50
+[PASS] M1 urgency: max==min -> 50
+[PASS] M1 agregasi: contoh manual 46.67
+[PASS] M1 bobot total == 100%
+[PASS] urgency level 0 -> 0
+[PASS] urgency level 4 -> 100
+[PASS] urgency unknown -> INVALID (bukan default)
+[PASS] cost level 0 -> 100
+[PASS] cost level 4 -> 0
+[PASS] kategori kosong -> DATA_INCOMPLETE
+[PASS] kategori tak dikenal -> INVALID
+[PASS] data kosong: tidak masuk ranking
+[PASS] data kosong: skor tidak dihitung
+[PASS] M2 turunan air: 10000/800=12.5
+[PASS] M2 turunan pupuk: 10000/250=40
+[PASS] M2 turunan TK: 10000/200=50
+[PASS] M2 pembagian nol air ditolak
+[PASS] M2 pembagi pupuk tidak sah ditolak
+[PASS] M2 total hasil tidak sah ditolak
+[PASS] M2 air: min -> 0
+[PASS] M2 air: max -> 100
+[PASS] M2 air: tengah -> 50
+[PASS] M2 pupuk: min/max/tengah
+[PASS] M2 TK: min/max/tengah
+[PASS] M2 benefit: max==min -> 50
+[PASS] M2 cost: max==min -> 50
+[PASS] M2 urgency: max==min -> 50
+[PASS] M2 agregasi: contoh manual 50.0
+[PASS] M2 bobot total == 100%
+[PASS] M2 nilai ekstrem sah diterima
+[PASS] M2 invalid: tidak masuk ranking
+[PASS] M2 invalid: skor tidak dihitung
+=== SELFTEST SUMMARY ===
+PASSED: 117
+FAILED: 0
+SELFTEST_EXIT:0
