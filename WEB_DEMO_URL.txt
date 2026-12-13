@@ -1,26 +1,20 @@
-STATUS: DEPLOY_BLOCKED
-ALASAN: Commit & push ke origin/main BERHASIL, tetapi aktivasi GitHub Pages via API
-ditolak dengan 403 "Resource not accessible by integration". Token sesi Codespaces
-tidak memiliki izin administrasi untuk mengaktifkan Pages. Sesuai aturan, tidak dilakukan
-jalan pintas token/manual, tidak mengganti hosting, dan URL TIDAK dikarang.
-TANGGAL: 2026-12-13
-COMMIT_TERAKHIR: 8aa496f (branch main, sudah di-push)
+STATUS: VERIFIED
+URL: https://kird37.github.io/UAS-K05-Produktivitas-Pertanian/
+TANGGAL_VERIFIKASI: 2026-12-13
+BUKTI:
+- GitHub Pages API: status "built", public=true, source branch "main", path "/docs",
+  html_url = https://kird37.github.io/UAS-K05-Produktivitas-Pertanian/.
+- Akses tanpa login (curl, tanpa kredensial): halaman utama HTTP 200;
+  judul halaman "K05 — Demo Web Pengelolaan Produktivitas Pertanian".
+- Aset: style.css HTTP 200, app.js HTTP 200.
+- Paritas formula/status JS vs C++17: PASS (lihat TEST_PARITY.md, tests/stage12_log.txt).
 
-Yang SUDAH selesai:
-- Repository PUBLIC (terverifikasi: visibility=PUBLIC).
-- Demo web statis di web/ dan salinan Pages di docs/ (docs/index.html, docs/style.css, docs/app.js).
-- Push ke https://github.com/Kird37/UAS-K05-Produktivitas-Pertanian branch main BERHASIL.
-- Parity JS-vs-C++ PASS (lihat TEST_PARITY.md, tests/stage12_log.txt).
+CATATAN BATAS TEKNIS:
+- GitHub Pages hanya meng-host file statis. Demo web memakai HTML/CSS/JavaScript,
+  BUKAN eksekusi binary C++17 dan bukan backend C++. C++17 tetap implementasi algoritma utama.
+- Data 100% sintetis/fiktif; semua angka agronomi hanya skenario latihan algoritma.
 
-Yang BELUM (perlu tindakan manual pemilik repo via UI):
-1. Buka Repository -> Settings -> Pages.
-2. Build and deployment -> Source: "Deploy from a branch".
-3. Branch: "main", Folder: "/docs" -> Save.
-4. Tunggu proses Pages selesai (beberapa menit), lalu ambil URL resmi
-   (format: https://Kird37.github.io/UAS-K05-Produktivitas-Pertanian/).
-5. Buka URL tsb di jendela privat/incognito (tanpa login) dan uji fungsi utama:
-   lihat 30 data, hitung skor, ranking, cari, serta status INVALID/DATA_INCOMPLETE.
-6. Ganti isi file ini dengan URL asli HANYA setelah langkah 4-5 berhasil terverifikasi.
-
-Jika Settings -> Pages meminta upgrade/billing/kartu atau kuota gratis habis:
-FULL STOP — jangan aktifkan pembayaran, jangan pindah hosting. Laporkan.
+CARA DOSEN MENGAKSES:
+- Buka URL di atas di browser biasa (tanpa login GitHub).
+- Coba: lihat 30 data, tambah/ubah record (status INVALID/DATA_INCOMPLETE), hitung skor,
+  ranking, dan cari.

@@ -78,19 +78,16 @@ Tidak ada pemeriksaan yang diklaim PASS tanpa dijalankan.
 - Autentikasi `gh`: sesi Codespaces aktif (akun `Kird37`, via `GITHUB_TOKEN`).
 - **Persetujuan publikasi eksplisit: DIBERIKAN** oleh pemilik pada sesi tahap ini.
 - Repository terverifikasi **PUBLIC** (tidak perlu ubah visibility).
-- `git commit` (commit `8aa496f`) + `git push origin main`: **BERHASIL**.
-- Aktivasi GitHub Pages via API (`POST /repos/.../pages`, source `main:/docs`):
-  **DITOLAK 403** `Resource not accessible by integration` — token sesi Codespaces tidak
-  memiliki izin administrasi Pages. Sesuai aturan, tidak dilakukan jalan pintas token,
-  tidak ganti hosting, dan URL **tidak dikarang**.
-- File statis untuk Pages sudah disiapkan di `docs/` (`index.html`, `style.css`, `app.js`).
-- `WEB_DEMO_URL.txt` = **DEPLOY_BLOCKED**; berisi langkah aktivasi manual via
-  Settings → Pages (branch `main`, folder `/docs`) dan kewajiban verifikasi URL tanpa login
-  sebelum mengisi URL asli.
+- `git commit` + `git push origin main`: **BERHASIL**.
+- Aktivasi Pages: API awal ditolak 403 (token tanpa izin admin), lalu pemilik mengaktifkan
+  via **Settings → Pages** (branch `main`, folder `/docs`).
+- **Pages AKTIF & TERVERIFIKASI tanpa login:** `https://kird37.github.io/UAS-K05-Produktivitas-Pertanian/`.
+  Bukti: API Pages status `built`, `public=true`, `source main:/docs`; halaman HTTP 200
+  (judul K05), `style.css` HTTP 200, `app.js` HTTP 200.
+- File statis Pages di `docs/` (`index.html`, `style.css`, `app.js`).
+- `WEB_DEMO_URL.txt` = **VERIFIED** berisi URL asli.
 
-Status publikasi: **DEPLOY_BLOCKED (push sukses; aktivasi Pages perlu tindakan manual pemilik
-via UI karena keterbatasan izin API)** — bukan kegagalan teknis aplikasi, dan sesuai aturan
-tidak diganti dengan hosting lain atau URL palsu.
+Status publikasi: **DONE / VERIFIED**.
 
 ## 7. Acceptance criteria tahap 12
 
@@ -106,4 +103,4 @@ tidak diganti dengan hosting lain atau URL palsu.
 | `PROGRESS.md` diperbarui | PASS |
 | Demo web `web/` + salinan `docs/` | PASS |
 | `TEST_PARITY.md` ≥ 5 vektor, hasil aktual | PASS (8 numerik + 4 status) |
-| `WEB_DEMO_URL.txt` URL aktif terverifikasi tanpa login | **DEPLOY_BLOCKED** (push sukses; aktivasi Pages perlu tindakan manual via UI) |
+| `WEB_DEMO_URL.txt` URL aktif terverifikasi tanpa login | **PASS** (`https://kird37.github.io/UAS-K05-Produktivitas-Pertanian/`, HTTP 200 tanpa login) |

@@ -123,8 +123,8 @@ Detail kolom, tipe, satuan, dan rentang: `docs/data_dictionary.md`.
 
 - Buka `web/index.html` langsung di browser (statis, tanpa server/backend).
 - Untuk GitHub Pages, salinan tersedia di `docs/` (`docs/index.html`, `docs/style.css`,
-  `docs/app.js`). URL demo hanya ditulis di `WEB_DEMO_URL.txt` **setelah** benar-benar aktif
-  dan diuji tanpa login. Bila belum, statusnya `NOT VERIFIED`/`DEPLOY_BLOCKED` beserta alasan.
+  `docs/app.js`). **URL demo aktif (terverifikasi tanpa login):**
+  `https://kird37.github.io/UAS-K05-Produktivitas-Pertanian/` (juga tercatat di `WEB_DEMO_URL.txt`).
 - **Batasan jujur:** GitHub Pages hanya meng-host file statis. Demo web memakai HTML/CSS/JS,
   **bukan** eksekusi binary C++17 dan bukan backend C++. C++17 tetap implementasi algoritma utama.
 - Kesesuaian formula/status dicatat di `TEST_PARITY.md` (8 vektor numerik + 4 vektor status, PASS).
@@ -155,5 +155,5 @@ M1/M2/S; ranking (Selection Sort manual); cari berdasarkan ID/nama; reset ke dat
 ## 10. Tautan penyerahan
 
 - Repository: `https://github.com/Kird37/UAS-K05-Produktivitas-Pertanian`
-- Demo web: lihat `WEB_DEMO_URL.txt` (hanya URL aktif yang sudah diverifikasi tanpa login;
-  jika belum dipublikasikan, status dicatat apa adanya).
+- Demo web: **https://kird37.github.io/UAS-K05-Produktivitas-Pertanian/** (aktif, terverifikasi
+  tanpa login; lihat `WEB_DEMO_URL.txt`).
