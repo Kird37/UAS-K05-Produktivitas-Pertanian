@@ -76,14 +76,21 @@ Tidak ada pemeriksaan yang diklaim PASS tanpa dijalankan.
 
 - Remote: `origin → https://github.com/Kird37/UAS-K05-Produktivitas-Pertanian` (benar).
 - Autentikasi `gh`: sesi Codespaces aktif (akun `Kird37`, via `GITHUB_TOKEN`).
-- **Persetujuan publikasi eksplisit: BELUM diberikan** pada sesi tahap ini.
-  Maka `git push`, perubahan visibility, dan aktivasi Pages **tidak dilakukan**.
+- **Persetujuan publikasi eksplisit: DIBERIKAN** oleh pemilik pada sesi tahap ini.
+- Repository terverifikasi **PUBLIC** (tidak perlu ubah visibility).
+- `git commit` (commit `8aa496f`) + `git push origin main`: **BERHASIL**.
+- Aktivasi GitHub Pages via API (`POST /repos/.../pages`, source `main:/docs`):
+  **DITOLAK 403** `Resource not accessible by integration` — token sesi Codespaces tidak
+  memiliki izin administrasi Pages. Sesuai aturan, tidak dilakukan jalan pintas token,
+  tidak ganti hosting, dan URL **tidak dikarang**.
 - File statis untuk Pages sudah disiapkan di `docs/` (`index.html`, `style.css`, `app.js`).
-- `WEB_DEMO_URL.txt` = **NOT VERIFIED** (belum dipublikasikan/diverifikasi tanpa login).
-  URL **tidak dikarang**. Setelah persetujuan + deploy + uji tanpa login, barulah diisi URL asli.
+- `WEB_DEMO_URL.txt` = **DEPLOY_BLOCKED**; berisi langkah aktivasi manual via
+  Settings → Pages (branch `main`, folder `/docs`) dan kewajiban verifikasi URL tanpa login
+  sebelum mengisi URL asli.
 
-Status publikasi: **DEPLOY_BLOCKED (menunggu persetujuan eksplisit + verifikasi URL)** —
-bukan kegagalan teknis; ini gerbang wajib sesuai aturan.
+Status publikasi: **DEPLOY_BLOCKED (push sukses; aktivasi Pages perlu tindakan manual pemilik
+via UI karena keterbatasan izin API)** — bukan kegagalan teknis aplikasi, dan sesuai aturan
+tidak diganti dengan hosting lain atau URL palsu.
 
 ## 7. Acceptance criteria tahap 12
 
@@ -99,4 +106,4 @@ bukan kegagalan teknis; ini gerbang wajib sesuai aturan.
 | `PROGRESS.md` diperbarui | PASS |
 | Demo web `web/` + salinan `docs/` | PASS |
 | `TEST_PARITY.md` ≥ 5 vektor, hasil aktual | PASS (8 numerik + 4 status) |
-| `WEB_DEMO_URL.txt` URL aktif terverifikasi tanpa login | **NOT VERIFIED** (menunggu persetujuan & deploy) |
+| `WEB_DEMO_URL.txt` URL aktif terverifikasi tanpa login | **DEPLOY_BLOCKED** (push sukses; aktivasi Pages perlu tindakan manual via UI) |

@@ -1,20 +1,26 @@
-STATUS: NOT VERIFIED
-ALASAN: Demo web belum dipublikasikan ke GitHub Pages. Publikasi memerlukan persetujuan
-eksplisit seluruh anggota kelompok bahwa repository boleh menjadi public dan demo boleh
-diterbitkan, serta verifikasi URL aktif tanpa login. URL tidak dikarang.
-TANGGAL_AUDIT: 2026-12-13
+STATUS: DEPLOY_BLOCKED
+ALASAN: Commit & push ke origin/main BERHASIL, tetapi aktivasi GitHub Pages via API
+ditolak dengan 403 "Resource not accessible by integration". Token sesi Codespaces
+tidak memiliki izin administrasi untuk mengaktifkan Pages. Sesuai aturan, tidak dilakukan
+jalan pintas token/manual, tidak mengganti hosting, dan URL TIDAK dikarang.
+TANGGAL: 2026-12-13
+COMMIT_TERAKHIR: 8aa496f (branch main, sudah di-push)
 
-Persiapan teknis yang sudah dilakukan:
-- Demo web statis tersedia di web/ (index.html, style.css, app.js).
-- Salinan untuk GitHub Pages tersedia di docs/ (docs/index.html, docs/style.css, docs/app.js).
-- Uji lokal (file statis) dan parity JS-vs-C++ PASS (lihat TEST_PARITY.md, tests/stage12_log.txt).
+Yang SUDAH selesai:
+- Repository PUBLIC (terverifikasi: visibility=PUBLIC).
+- Demo web statis di web/ dan salinan Pages di docs/ (docs/index.html, docs/style.css, docs/app.js).
+- Push ke https://github.com/Kird37/UAS-K05-Produktivitas-Pertanian branch main BERHASIL.
+- Parity JS-vs-C++ PASS (lihat TEST_PARITY.md, tests/stage12_log.txt).
 
-Langkah mengaktifkan (SETELAH persetujuan eksplisit + pemeriksaan tidak ada secret/data pribadi):
-1. git add/commit/push ke branch main repository kelompok.
-2. Repository -> Settings -> Pages -> Source: "Deploy from a branch", Branch: main, Folder: /docs.
-3. Tunggu proses Pages selesai, buka URL hasil (format: https://<user>.github.io/<repo>/) tanpa login.
-4. Uji fungsi utama (lihat 30 data, hitung skor, ranking, cari, status INVALID/DATA_INCOMPLETE).
-5. Ganti isi file ini dengan URL asli HANYA jika langkah 3-4 benar-benar berhasil.
+Yang BELUM (perlu tindakan manual pemilik repo via UI):
+1. Buka Repository -> Settings -> Pages.
+2. Build and deployment -> Source: "Deploy from a branch".
+3. Branch: "main", Folder: "/docs" -> Save.
+4. Tunggu proses Pages selesai (beberapa menit), lalu ambil URL resmi
+   (format: https://Kird37.github.io/UAS-K05-Produktivitas-Pertanian/).
+5. Buka URL tsb di jendela privat/incognito (tanpa login) dan uji fungsi utama:
+   lihat 30 data, hitung skor, ranking, cari, serta status INVALID/DATA_INCOMPLETE.
+6. Ganti isi file ini dengan URL asli HANYA setelah langkah 4-5 berhasil terverifikasi.
 
-Jika Pages/Codespaces meminta upgrade, billing, kartu, atau kuota gratis habis:
-FULL STOP — jangan aktifkan pembayaran, jangan pindah hosting. Catat DEPLOY_BLOCKED dan laporkan.
+Jika Settings -> Pages meminta upgrade/billing/kartu atau kuota gratis habis:
+FULL STOP — jangan aktifkan pembayaran, jangan pindah hosting. Laporkan.
