@@ -1,0 +1,137 @@
+
+STAGE 11 — VALIDASI & SENSITIVITAS (LOG AKTUAL)
+Tanggal: 2026-12-13
+Build: g++ -std=c++17 -Wall -Wextra -pedantic -O2 -Isrc tools/validate_sensitivity.cpp \
+       src/csv_loader.cpp src/linked_list.cpp src/scoring.cpp src/sorter.cpp src/m1.cpp src/m2.cpp \
+       -o /tmp/validate_sensitivity
+Build hasil: EXIT 0, tanpa warning.
+Run: /tmp/validate_sensitivity data/dataset_synthetic.csv
+Run exit: 0 (PASSED 37, FAILED 0).
+Regresi produksi: g++ -std=c++17 -Wall -Wextra -pedantic -O2 src/*.cpp -o /tmp/app_stage11 -> EXIT 0;
+                   /tmp/app_stage11 --selftest -> PASSED 145 / FAILED 0 (tidak ada perubahan src produksi).
+Reproducibility: run ulang validator identik dengan output run pertama (diff kosong).
+
+=== VALIDASI STRUKTUR, HEADER, TIPE, STATUS ===
+dataset: data/dataset_synthetic.csv
+[PASS] file dapat dibaca dan tidak kosong
+[PASS] header CSV persis sesuai data dictionary (17 kolom)
+[PASS] header tepat 17 kolom
+[PASS] file memuat tepat 30 baris data
+[PASS] setiap baris data memiliki 17 kolom
+[PASS] data_origin SYNTHETIC untuk seluruh 30 record
+[PASS] seed=42 untuk seluruh 30 record (reproducible)
+[PASS] loader CSV berhasil tanpa error
+[PASS] loader membaca 30 baris data
+[PASS] loader memuat 30 record
+[PASS] linked list berisi 30 record
+[PASS] pipeline produksi meranking 30 record VALID
+[PASS] ID berurutan L001..L030 sesuai urutan file
+[PASS] seluruh ID unik
+[PASS] nama tidak kosong untuk seluruh record
+[PASS] nama unik untuk seluruh record
+[PASS] periode seragam 2026-P1
+[PASS] status hanya bernilai VALID/DATA_INCOMPLETE/INVALID
+[PASS] seluruh 30 record berstatus VALID (tidak ada non-ranking)
+[PASS] semua field numerik finite (tipe double/int valid)
+[PASS] rentang domain: area/hasil/total/air/pupuk/jam/efisiensi > 0, kualitas 0-100, frekuensi 1-4
+[PASS] nilai berada dalam envelope generator sintetis (area/yield/kualitas)
+
+=== KONSISTENSI TURUNAN, UNIT, DAN SKOR ===
+maks |total_hasil - area*hasil| = 0.0048 kg
+maks deviasi relatif efisiensi air = 6.9068 %
+maks deviasi relatif efisiensi pupuk = 6.8052 %
+maks deviasi relatif efisiensi tenaga = 6.9263 %
+air/ha range = [316.2361, 876.0362] m3/ha
+pupuk/ha range = [103.0361, 345.3144] kg/ha
+jam/ha range = [92.0512, 252.7823] jam-orang/ha
+[PASS] total_hasil_kg == area_ha * hasil_panen_kg_per_ha (toleransi pembulatan)
+[PASS] efisiensi == total/sumber (toleransi noise sintetis 8%)
+[PASS] air/ha dalam envelope sintetis (deteksi ketidaksesuaian unit)
+[PASS] pupuk/ha dalam envelope sintetis (deteksi ketidaksesuaian unit)
+[PASS] jam-orang/ha dalam envelope sintetis (deteksi ketidaksesuaian unit)
+[PASS] bobot baseline: M1 50/30/20=100%, M2 35/35/30=100%, modul 50/50=100%
+[PASS] formula baseline S == 0.50*M1 + 0.50*M2 (presisi penuh)
+[PASS] skor M1, M2, S berada pada 0-100
+
+=== NORMALISASI, MAX==MIN, PEMBAGIAN NOL ===
+[PASS] normalisasi enam indikator: min->0 dan max->100 pada dataset aktual
+[PASS] normalisasi BENEFIT: nilai tengah (min+max)/2 -> 50
+[PASS] max==min: skor BENEFIT/COST/URGENCY = 50 (M1 dan M2)
+[PASS] pembagian nol/negatif dan total<=0 ditolak untuk efisiensi air/pupuk/tenaga
+[PASS] turunan valid: efisiensi air 1000/10 = 100
+
+=== STATISTIK DESKRIPTIF (30 RECORD) ===
+field                                min         max        mean      median      stddev
+area_ha                             0.83        2.46        1.57        1.40        0.51
+hasil_panen_kg_per_ha            3705.49     7870.83     5942.49     5531.76     1290.14
+kualitas_0_100                     40.00       83.46       60.59       61.83       13.09
+frekuensi_panen                     1.00        4.00        2.73        3.00        1.09
+total_hasil_kg                   4483.64    19114.47     9473.72     8422.50     4198.23
+volume_air_m3                     279.28     1760.43      899.22      776.68      388.25
+pupuk_kg                           85.52      669.91      357.76      326.38      150.73
+jam_orang                         110.46      584.73      252.63      221.97      114.93
+efisiensi_air                       4.94       24.04       11.58       10.55        4.78
+efisiensi_pupuk                    13.18       59.39       28.66       25.05       11.21
+efisiensi_tenaga_kerja             16.65       79.20       40.69       37.20       15.41
+skorM1                             10.44      100.00       52.62       53.36       23.72
+skorM2                              3.34       76.15       35.41       32.15       17.40
+skorAkhir_S                         9.75       77.94       44.02       43.71       18.50
+
+=== DISTRIBUSI KATEGORI ===
+status: VALID=30
+periode: 2026-P1=30
+frekuensi_panen: 1=5 2=8 3=7 4=10
+data_origin: SYNTHETIC=30
+seed: 42=30
+
+=== RINGKASAN RANKING BASELINE (TOP 5) ===
+Rank ID             M1        M2         S
+1    L005        79.74     76.15     77.94
+2    L020        82.08     71.30     76.69
+3    L029       100.00     47.32     73.66
+4    L018        79.98     51.18     65.58
+5    L030       100.00     27.86     63.93
+
+=== OUTLIER (IQR 1.5x / 3x) ===
+field                           mild   extreme  extreme_ids
+hasil_panen_kg_per_ha              0         0  
+kualitas_0_100                     0         0  
+frekuensi_panen                    0         0  
+efisiensi_air                      0         0  
+efisiensi_pupuk                    1         0  
+efisiensi_tenaga_kerja             1         0  
+skorM1                             0         0  
+skorM2                             0         0  
+skorAkhir                          0         0  
+
+=== HUBUNGAN VARIABEL SINTETIS (PEARSON r) ===
+area_ha vs total_hasil_kg                 0.8693
+hasil/ha vs total_hasil_kg                0.6381
+hasil/ha vs kualitas                      0.3678
+kualitas vs frekuensi                     0.3081
+hasil/ha vs air/ha                       -0.1750
+hasil/ha vs pupuk/ha                      0.0961
+hasil/ha vs jam-orang/ha                  0.0958
+total_hasil vs efisiensi_air              0.4506
+total_hasil vs efisiensi_pupuk            0.2944
+total_hasil vs efisiensi_tenaga           0.4372
+
+=== ANALISIS SENSITIVITAS BOBOT (WHAT-IF, BASELINE TIDAK DIUBAH) ===
+[PASS] engine skenario baseline mereproduksi skor M1/S produksi
+[PASS] engine skenario baseline mereproduksi urutan ranking produksi
+skenario                                rho    top5   maxDisp   |dS|avg  maxDispID
+M1=0.60/M2=0.40                      0.9960       5         2      2.06  L029
+M1=0.40/M2=0.60                      0.9933       4         3      2.06  L030
+M1=0.70/M2=0.30                      0.9858       5         4      4.12  L001
+M1=0.30/M2=0.70                      0.9782       4         5      4.12  L030
+M1=1.00/M2=0.00                      0.9546       5         8     10.31  L001
+M1=0.00/M2=1.00                      0.8456       3        16     10.31  L030
+Indikator M1/M2 sama rata (1/3)      0.9769       4         4      2.60  L014
+Kualitas & tenaga lebih berat        0.9915       4         3      1.64  L024
+Efisiensi air lebih berat            0.9831       5         4      2.09  L004
+
+
+=== RINGKASAN ===
+PASSED: 37
+FAILED: 0
+CATATAN: seluruh hubungan/korelasi di atas adalah karakteristik data sintetis, bukan bukti empiris atau kausal.

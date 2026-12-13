@@ -1,5 +1,6 @@
 #include "linked_list.h"
 #include "csv_loader.h"
+#include "csv_writer.h"
 #include "search.h"
 #include "sorter.h"
 #include "scoring.h"
@@ -431,6 +432,128 @@ static int runSelfTest() {
         expect(n != nullptr && n->data.skorTerhitung == false, "M2 invalid: skor tidak dihitung");
     }
 
+    // 22. stack LIFO manual (riwayat undo)
+    {
+        UndoStack st;
+        expect(st.isEmpty(), "stack: kosong di awal");
+        expect(st.size() == 0, "stack: size 0 di awal");
+        Action a1; a1.type = ActionType::ADD; a1.hasAfter = true; a1.after.id = "S01";
+        Action a2; a2.type = ActionType::DELETE_REC; a2.hasBefore = true; a2.before.id = "S02";
+        st.push(a1);
+        st.push(a2);
+        expect(st.size() == 2, "stack: size 2 setelah 2 push");
+        Action pk;
+        expect(st.peek(pk) && pk.type == ActionType::DELETE_REC && pk.before.id == "S02",
+               "stack: peek mengembalikan top terakhir (LIFO)");
+        Action out;
+        expect(st.pop(out) && out.type == ActionType::DELETE_REC, "stack: pop pertama = aksi terakhir");
+        expect(st.pop(out) && out.type == ActionType::ADD && out.after.id == "S01", "stack: pop kedua = aksi sebelumnya");
+        expect(st.isEmpty(), "stack: kosong setelah semua pop");
+        expect(!st.pop(out), "stack: pop pada stack kosong = false");
+        expect(!st.peek(pk), "stack: peek pada stack kosong = false");
+        st.push(a1); st.push(a2); st.clear();
+        expect(st.isEmpty() && st.size() == 0, "stack: clear mengosongkan");
+    }
+
+    // 23. round-trip save/load 30 record
+    {
+        LinkedList original;
+        LoadResult lr = loadCsvToList("data/dataset_synthetic.csv", original);
+        expect(lr.ok && original.count() == 30, "roundtrip: dataset awal termuat 30");
+        const std::string rtPath = "/tmp/k05_roundtrip.csv";
+        SaveResult sr = saveListToCsv(rtPath, original);
+        expect(sr.ok, "roundtrip: save ok");
+        expect(sr.writtenRows == 30, "roundtrip: 30 record tertulis");
+        LinkedList reloaded;
+        LoadResult lr2 = loadCsvToList(rtPath, reloaded);
+        expect(lr2.ok, "roundtrip: load hasil save ok");
+        expect(reloaded.count() == original.count(), "roundtrip: jumlah record sama");
+        bool same = true;
+        Node* a = original.head();
+        Node* b = reloaded.head();
+        while (a != nullptr && b != nullptr) {
+            const Candidate& x = a->data;
+            const Candidate& y = b->data;
+            if (x.id != y.id || x.nama != y.nama || x.periode != y.periode ||
+                x.areaHa != y.areaHa || x.hasilPanenKgPerHa != y.hasilPanenKgPerHa ||
+                x.kualitas != y.kualitas || x.frekuensiPanen != y.frekuensiPanen ||
+                x.totalHasilKg != y.totalHasilKg || x.volumeAirM3 != y.volumeAirM3 ||
+                x.pupukKg != y.pupukKg || x.jamOrang != y.jamOrang ||
+                x.efisiensiAir != y.efisiensiAir || x.efisiensiPupuk != y.efisiensiPupuk ||
+                x.efisiensiTenagaKerja != y.efisiensiTenagaKerja || x.status != y.status) {
+                same = false;
+                break;
+            }
+            a = a->next;
+            b = b->next;
+        }
+        if (a != nullptr || b != nullptr) same = false;
+        expect(same, "roundtrip: seluruh field inti identik (presisi penuh)");
+    }
+
+    // 24. CSV escaping (koma, kutip, spasi tepi)
+    {
+        LinkedList list;
+        Candidate c = makeCandidate("E01", "x", 5000, 70, 2, 10, 25, 50);
+        c.nama = " Lahan, \"Emas\" Timur ";
+        c.periode = "2026-P1,uji";
+        list.insertBack(c);
+        const std::string escPath = "/tmp/k05_escape.csv";
+        SaveResult sr = saveListToCsv(escPath, list);
+        expect(sr.ok, "escape: save ok");
+        LinkedList reloaded;
+        LoadResult lr = loadCsvToList(escPath, reloaded);
+        expect(lr.ok, "escape: load ok");
+        Node* n = reloaded.findById("E01");
+        expect(n != nullptr && n->data.nama == c.nama, "escape: nama dengan koma/kutip/spasi utuh");
+        expect(n != nullptr && n->data.periode == c.periode, "escape: periode dengan koma utuh");
+    }
+
+    // 25. error handling file (kosong/tidak ada/field kurang/duplikat/tulis)
+    {
+        const std::string emptyPath = "/tmp/k05_empty.csv";
+        { std::ofstream out(emptyPath); }
+        LinkedList list;
+        LoadResult lr = loadCsvToList(emptyPath, list);
+        expect(!lr.ok && !lr.errorMessage.empty(), "file kosong: load gagal dengan pesan");
+
+        const std::string noFile = "/tmp/k05_tidak_ada.csv";
+        LoadResult lr2 = loadCsvToList(noFile, list);
+        expect(!lr2.ok && !lr2.errorMessage.empty(), "file tidak ditemukan: load gagal dengan pesan");
+
+        const std::string shortPath = "/tmp/k05_short.csv";
+        {
+            std::ofstream out(shortPath);
+            out << "id,nama,periode,area_ha,hasil_panen_kg_per_ha,kualitas_0_100,frekuensi_panen,total_hasil_kg,volume_air_m3,pupuk_kg,jam_orang,efisiensi_air,efisiensi_pupuk,efisiensi_tenaga_kerja,status,data_origin,seed\n";
+            out << "X1,Hanya Tiga,2026-P1\n";
+        }
+        LinkedList list2;
+        LoadResult lr3 = loadCsvToList(shortPath, list2);
+        expect(!lr3.ok && lr3.errorRow == 2, "field kurang: load gagal di baris 2");
+        expect(list2.count() == 0, "field kurang: tidak ada partial insert");
+
+        const std::string dupPath = "/tmp/k05_dup.csv";
+        {
+            std::ofstream out(dupPath);
+            out << "id,nama,periode,area_ha,hasil_panen_kg_per_ha,kualitas_0_100,frekuensi_panen,total_hasil_kg,volume_air_m3,pupuk_kg,jam_orang,efisiensi_air,efisiensi_pupuk,efisiensi_tenaga_kerja,status,data_origin,seed\n";
+            const std::string row = "D1,Dup,2026-P1,1,5000,70,2,5000,500,200,100,10,25,50,VALID,SYNTHETIC,42\n";
+            out << row << row;
+        }
+        LinkedList list3;
+        LoadResult lr4 = loadCsvToList(dupPath, list3);
+        expect(!lr4.ok && lr4.errorMessage.find("duplikat") != std::string::npos, "ID duplikat: load gagal");
+        expect(list3.count() == 0, "ID duplikat: tidak ada partial insert");
+
+        LinkedList preloaded;
+        preloaded.insertBack(makeCandidate("KEEP", "Keep", 4000, 70, 2, 8, 20, 40));
+        LoadResult lr5 = loadCsvToList(dupPath, preloaded);
+        expect(!lr5.ok && preloaded.count() == 1 && preloaded.findById("KEEP") != nullptr,
+               "load gagal: data aktif lama tidak berubah (transaksional)");
+
+        SaveResult sr = saveListToCsv("/tmp", preloaded);
+        expect(!sr.ok && !sr.errorMessage.empty(), "error tulis: gagal simpan ke direktori");
+    }
+
     std::cout << "=== SELFTEST SUMMARY ===\n";
     std::cout << "PASSED: " << passed << "\n";
     std::cout << "FAILED: " << failed << "\n";
@@ -438,7 +561,7 @@ static int runSelfTest() {
 }
 
 static void printUsage() {
-    std::cout << "K05 - Pengelolaan Produktivitas Pertanian (tahap 08)\n";
+    std::cout << "K05 - Pengelolaan Produktivitas Pertanian (tahap 09)\n";
     std::cout << "Usage:\n";
     std::cout << "  ./app --menu              Jalankan menu console interaktif\n";
     std::cout << "  ./app --load <csv_path>   Load CSV and display summary\n";

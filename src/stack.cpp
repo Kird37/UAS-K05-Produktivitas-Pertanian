@@ -23,6 +23,12 @@ bool UndoStack::pop(Action& out) {
     return true;
 }
 
+bool UndoStack::peek(Action& out) const {
+    if (top_ == nullptr) return false;
+    out = top_->data;
+    return true;
+}
+
 bool UndoStack::isEmpty() const {
     return top_ == nullptr;
 }

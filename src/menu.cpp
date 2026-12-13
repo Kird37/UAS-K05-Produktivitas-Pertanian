@@ -1,5 +1,6 @@
 #include "menu.h"
 #include "csv_loader.h"
+#include "csv_writer.h"
 #include "search.h"
 #include "scoring.h"
 #include "utils.h"
@@ -343,25 +344,12 @@ static void actionSave(AppContext& ctx) {
     if (!promptLine("Path simpan CSV (enter untuk output/data_saved.csv): ", path)) return;
     path = trimStr(path);
     if (path.empty()) path = "output/data_saved.csv";
-    // ensure output dir
-    std::ofstream out(path);
-    if (!out) { std::cout << "Gagal membuka file untuk simpan: " << path << "\n"; return; }
-    out << "id,nama,periode,area_ha,hasil_panen_kg_per_ha,kualitas_0_100,frekuensi_panen,"
-           "total_hasil_kg,volume_air_m3,pupuk_kg,jam_orang,"
-           "efisiensi_air,efisiensi_pupuk,efisiensi_tenaga_kerja,status,data_origin,seed\n";
-    out << std::fixed << std::setprecision(2);
-    Node* cur = ctx.list.head();
-    while (cur != nullptr) {
-        const Candidate& c = cur->data;
-        out << c.id << ',' << c.nama << ',' << c.periode << ','
-            << c.areaHa << ',' << c.hasilPanenKgPerHa << ',' << c.kualitas << ',' << c.frekuensiPanen << ','
-            << c.totalHasilKg << ',' << c.volumeAirM3 << ',' << c.pupukKg << ',' << c.jamOrang << ','
-            << c.efisiensiAir << ',' << c.efisiensiPupuk << ',' << c.efisiensiTenagaKerja << ','
-            << statusCStr(c.status) << ",SYNTHETIC,42\n";
-        cur = cur->next;
+    SaveResult sr = saveListToCsv(path, ctx.list);
+    if (!sr.ok) {
+        std::cout << "Gagal simpan CSV: " << sr.errorMessage << "\n";
+        return;
     }
-    out.close();
-    std::cout << "Data disimpan ke " << path << " (total " << ctx.list.count() << " record).\n";
+    std::cout << "Data disimpan ke " << path << " (total " << sr.writtenRows << " record).\n";
 }
 
 void mainMenu(AppContext& ctx) {

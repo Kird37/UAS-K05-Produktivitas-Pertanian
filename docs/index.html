@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K05 — Demo Web Pengelolaan Produktivitas Pertanian</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <h1>K05 — Pengelolaan Produktivitas Pertanian</h1>
+      <p class="subtitle">Demo web statis (HTML/CSS/JavaScript). Bukan eksekusi binary C++17.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="notice">
+      <strong>Catatan kejujuran teknis:</strong>
+      Halaman ini adalah antarmuka uji statis untuk GitHub Pages. Implementasi algoritma utama
+      (Sorting manual, Searching manual, Pointer, Linked List manual, Stack LIFO, dan Call Stack)
+      berada pada program <code>C++17</code> di folder <code>src/</code>. JavaScript di sini
+      meniru formula dan status agar hasil numerik dapat dibandingkan (lihat
+      <code>TEST_PARITY.md</code>).
+    </section>
+
+    <section class="formula">
+      <h2>Formula</h2>
+      <p>
+        M1 = 0,50·Hasil/ha + 0,30·Kualitas + 0,20·Frekuensi &nbsp;|&nbsp;
+        M2 = 0,35·Ef. Air + 0,35·Ef. Pupuk + 0,30·Ef. Tenaga &nbsp;|&nbsp;
+        <strong>S = 0,50·M1 + 0,50·M2</strong>
+      </p>
+      <p class="muted">
+        Normalisasi min–maks BENEFIT di antara record <code>VALID</code> dalam dataset ini.
+        Jika max = min, skor indikator = 50. Record <code>DATA_INCOMPLETE</code>/<code>INVALID</code>
+        tidak masuk ranking. Skor ditampilkan 2 desimal.
+      </p>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="data" role="tab">Data (30)</button>
+      <button class="tab" data-tab="crud" role="tab">Tambah / Ubah</button>
+      <button class="tab" data-tab="rank" role="tab">Skor &amp; Ranking</button>
+      <button class="tab" data-tab="search" role="tab">Cari</button>
+    </nav>
+
+    <!-- DATA TAB -->
+    <section id="tab-data" class="panel active">
+      <div class="panel-head">
+        <h2>Dataset sintetis (30 record)</h2>
+        <div class="actions">
+          <button id="btn-calc-data" class="btn">Hitung skor semua</button>
+          <button id="btn-reset" class="btn ghost">Reset ke dataset awal</button>
+        </div>
+      </div>
+      <p class="muted" id="data-summary"></p>
+      <div class="table-scroll">
+        <table id="data-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Nama</th><th>Periode</th>
+              <th class="num">Hasil/ha</th><th class="num">Kualitas</th><th class="num">Frek</th>
+              <th class="num">Ef.Air</th><th class="num">Ef.Pupuk</th><th class="num">Ef.Tenaga</th>
+              <th class="num">M1</th><th class="num">M2</th><th class="num">S</th>
+              <th>Status</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="data-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CRUD TAB -->
+    <section id="tab-crud" class="panel">
+      <h2 id="crud-title">Tambah record</h2>
+      <p class="muted">Total dan efisiensi diturunkan otomatis dari luas, hasil, dan sumber daya.
+        Field wajib kosong ditandai <code>DATA_INCOMPLETE</code>; nilai domain tidak sah ditandai
+        <code>INVALID</code>. Keduanya tidak masuk ranking.</p>
+      <form id="crud-form" class="grid-form">
+        <input type="hidden" id="f-editing" value="" />
+        <label>ID <input id="f-id" type="text" placeholder="mis. L031" autocomplete="off" /></label>
+        <label>Nama lahan <input id="f-nama" type="text" placeholder="mis. Lahan Melati" autocomplete="off" /></label>
+        <label>Periode <input id="f-periode" type="text" value="2026-P1" autocomplete="off" /></label>
+        <label>Luas area (ha) <input id="f-area" type="number" step="0.01" min="0" value="1.00" /></label>
+        <label>Hasil panen (kg/ha) <input id="f-hasil" type="number" step="0.01" min="0" value="5000" /></label>
+        <label>Kualitas (0–100) <input id="f-kualitas" type="number" step="0.01" min="0" max="100" value="70" /></label>
+        <label>Frekuensi panen <input id="f-frek" type="number" step="1" min="0" value="3" /></label>
+        <label>Volume air (m³) <input id="f-air" type="number" step="0.01" min="0" value="800" /></label>
+        <label>Pupuk (kg) <input id="f-pupuk" type="number" step="0.01" min="0" value="400" /></label>
+        <label>Jam-orang <input id="f-jam" type="number" step="0.01" min="0" value="250" /></label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Simpan record</button>
+          <button type="button" id="btn-crud-cancel" class="btn ghost">Batal / bersihkan</button>
+        </div>
+      </form>
+      <div id="crud-msg" class="message" aria-live="polite"></div>
+    </section>
+
+    <!-- RANK TAB -->
+    <section id="tab-rank" class="panel">
+      <div class="panel-head">
+        <h2>Skor &amp; Ranking (hanya VALID)</h2>
+        <button id="btn-rank" class="btn">Hitung &amp; urutkan (Selection Sort)</button>
+      </div>
+      <p class="muted">Urutan: S menurun, lalu M1 menurun, lalu ID menaik (tie-break).
+        Sorting dilakukan manual (bukan <code>Array.sort</code> bawaan untuk ranking).</p>
+      <div class="table-scroll">
+        <table id="rank-table">
+          <thead>
+            <tr><th>Rank</th><th>ID</th><th>Nama</th>
+              <th class="num">M1</th><th class="num">M2</th><th class="num">S</th></tr>
+          </thead>
+          <tbody id="rank-body"></tbody>
+        </table>
+      </div>
+      <h3 class="subhead">Record non-ranking</h3>
+      <ul id="nonrank-list" class="nonrank"></ul>
+    </section>
+
+    <!-- SEARCH TAB -->
+    <section id="tab-search" class="panel">
+      <h2>Cari record (Linear Search manual)</h2>
+      <div class="search-row">
+        <select id="search-mode">
+          <option value="id">Berdasarkan ID (persis)</option>
+          <option value="nama">Berdasarkan Nama (case-insensitive)</option>
+        </select>
+        <input id="search-q" type="text" placeholder="mis. L005 atau Lahan Echo" />
+        <button id="btn-search" class="btn">Cari</button>
+      </div>
+      <div id="search-msg" class="message" aria-live="polite"></div>
+      <div id="search-result"></div>
+    </section>
+
+    <footer class="footer">
+      <p>K05 — Data sintetis fiktif untuk latihan algoritma. Bukan rekomendasi agronomi.</p>
+      <p class="muted">Implementasi utama: C++17 (console) di folder <code>src/</code>. Demo ini statis.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

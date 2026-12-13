@@ -17,19 +17,38 @@ static std::string trim(const std::string& s) {
     return s.substr(start, end - start);
 }
 
-static std::vector<std::string> splitCsvLine(const std::string& line) {
-    std::vector<std::string> cols;
+static bool parseCsvLine(const std::string& line, std::vector<std::string>& cols) {
+    cols.clear();
     std::string cur;
-    for (char ch : line) {
-        if (ch == ',') {
-            cols.push_back(trim(cur));
+    bool inQuotes = false;
+    bool quoted = false;
+    for (size_t i = 0; i < line.size(); ++i) {
+        char ch = line[i];
+        if (inQuotes) {
+            if (ch == '"') {
+                if (i + 1 < line.size() && line[i + 1] == '"') {
+                    cur.push_back('"');
+                    ++i;
+                } else {
+                    inQuotes = false;
+                }
+            } else {
+                cur.push_back(ch);
+            }
+        } else if (ch == '"') {
+            inQuotes = true;
+            quoted = true;
+        } else if (ch == ',') {
+            cols.push_back(quoted ? cur : trim(cur));
             cur.clear();
+            quoted = false;
         } else {
             cur.push_back(ch);
         }
     }
-    cols.push_back(trim(cur));
-    return cols;
+    if (inQuotes) return false;
+    cols.push_back(quoted ? cur : trim(cur));
+    return true;
 }
 
 static bool parseDouble(const std::string& s, double& out) {
@@ -96,7 +115,13 @@ LoadResult loadCsvToList(const std::string& path, LinkedList& list) {
         }
 
         res.totalRows++;
-        std::vector<std::string> cols = splitCsvLine(line);
+        std::vector<std::string> cols;
+        if (!parseCsvLine(line, cols)) {
+            res.ok = false;
+            res.errorRow = lineNo;
+            res.errorMessage = "format kutip CSV tidak valid";
+            return res;
+        }
         if (cols.size() != 17) {
             res.ok = false;
             res.errorRow = lineNo;
@@ -175,24 +200,30 @@ LoadResult loadCsvToList(const std::string& path, LinkedList& list) {
         parsed.push_back(c);
     }
 
+    if (in.bad()) {
+        res.ok = false;
+        res.errorMessage = "error baca file: " + path;
+        return res;
+    }
+
     if (!headerSeen) {
         res.ok = false;
         res.errorMessage = "file kosong / header tidak ditemukan";
         return res;
     }
 
-    // all rows parsed OK -> commit to list
+    // all rows parsed OK -> commit to list (transactional: rollback only newly inserted)
+    std::vector<std::string> insertedIds;
     for (const auto& c : parsed) {
         if (!list.insertBack(c)) {
             res.ok = false;
             res.errorMessage = "gagal insert (ID duplikat di list): " + c.id;
-            // rollback partial inserts from this load
-            // (remove those we just added)
-            for (const auto& r : parsed) {
-                list.deleteById(r.id);
+            for (const auto& id : insertedIds) {
+                list.deleteById(id);
             }
             return res;
         }
+        insertedIds.push_back(c.id);
         res.loadedRows++;
     }
 

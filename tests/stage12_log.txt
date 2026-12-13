@@ -1,0 +1,38 @@
+# Tahap 12 — Log build/test final (bukti aktual)
+Tanggal: 2026-12-13T03:11:07Z
+
+## 1. Clean build aplikasi
+BUILD_EXIT=0
+
+## 2. Selftest
+=== SELFTEST SUMMARY ===
+PASSED: 145
+FAILED: 0
+SELFTEST_EXIT=0
+
+## 3. Load dataset
+LOAD OK: 30 record dimuat (dari 30 baris data)
+Count list: 30
+LOAD_EXIT=0
+
+## 4. Ranking (VALID)
+RANK_EXIT=0
+ranking rows: 30
+
+## 5. Search
+FOUND: L005 | Lahan Echo | VALID
+SEARCH_ID_EXIT=0
+FOUND: L005 | Lahan Echo | VALID
+SEARCH_NAMA_EXIT=0
+NOT FOUND: L999
+SEARCH_NOTFOUND_EXIT=2 (2=not found)
+
+## 6. Validasi & sensitivitas
+VAL_BUILD_EXIT=0
+FAILED: 0
+CATATAN: seluruh hubungan/korelasi di atas adalah karakteristik data sintetis, bukan bukti empiris atau kausal.
+VAL_RUN_EXIT=0
+
+## 7. Parity web (JS core) vs C++ ranking
+PARITY: PASSED 34 / FAILED 0 (ranking rows 30, status cases 4)
+PARITY_EXIT=0

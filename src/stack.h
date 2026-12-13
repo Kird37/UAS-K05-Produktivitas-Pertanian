@@ -28,10 +28,10 @@ public:
 
     void push(const Action& a);
     bool pop(Action& out);
+    bool peek(Action& out) const;
     bool isEmpty() const;
     int size() const;
     void clear();
-    // peek top type for display
     const StackNode* top() const;
 
 private:

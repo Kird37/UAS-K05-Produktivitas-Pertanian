@@ -1,0 +1,20 @@
+STATUS: NOT VERIFIED
+ALASAN: Demo web belum dipublikasikan ke GitHub Pages. Publikasi memerlukan persetujuan
+eksplisit seluruh anggota kelompok bahwa repository boleh menjadi public dan demo boleh
+diterbitkan, serta verifikasi URL aktif tanpa login. URL tidak dikarang.
+TANGGAL_AUDIT: 2026-12-13
+
+Persiapan teknis yang sudah dilakukan:
+- Demo web statis tersedia di web/ (index.html, style.css, app.js).
+- Salinan untuk GitHub Pages tersedia di docs/ (docs/index.html, docs/style.css, docs/app.js).
+- Uji lokal (file statis) dan parity JS-vs-C++ PASS (lihat TEST_PARITY.md, tests/stage12_log.txt).
+
+Langkah mengaktifkan (SETELAH persetujuan eksplisit + pemeriksaan tidak ada secret/data pribadi):
+1. git add/commit/push ke branch main repository kelompok.
+2. Repository -> Settings -> Pages -> Source: "Deploy from a branch", Branch: main, Folder: /docs.
+3. Tunggu proses Pages selesai, buka URL hasil (format: https://<user>.github.io/<repo>/) tanpa login.
+4. Uji fungsi utama (lihat 30 data, hitung skor, ranking, cari, status INVALID/DATA_INCOMPLETE).
+5. Ganti isi file ini dengan URL asli HANYA jika langkah 3-4 benar-benar berhasil.
+
+Jika Pages/Codespaces meminta upgrade, billing, kartu, atau kuota gratis habis:
+FULL STOP — jangan aktifkan pembayaran, jangan pindah hosting. Catat DEPLOY_BLOCKED dan laporkan.
